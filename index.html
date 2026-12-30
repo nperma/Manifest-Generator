@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manifest Generator — Minecraft Bedrock</title>
+  <meta name="description" content="Offline manifest.json generator for Minecraft Bedrock add-ons." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Manifest Generator</h1>
+      <p>Create valid <code>manifest.json</code> files for Minecraft Bedrock Behavior Packs and Resource Packs. Everything runs in your browser — no uploads.</p>
+      <div class="preset-row">
+        <button type="button" class="btn" data-preset="bp">Behavior Pack</button>
+        <button type="button" class="btn" data-preset="rp">Resource Pack</button>
+        <button type="button" class="btn" data-preset="script">Script API BP</button>
+        <label class="btn btn-ghost" for="import-file">Import manifest.json</label>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
+        <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="forms">
+        <section class="card">
+          <h2><span class="step">1</span>Header</h2>
+          <div class="field-grid">
+            <label class="field span-2">
+              <span>Pack name</span>
+              <input type="text" id="header-name" placeholder="My Add-on" />
+            </label>
+            <label class="field span-2">
+              <span>Description</span>
+              <textarea id="header-description" rows="2" placeholder="Describe your pack"></textarea>
+            </label>
+            <div class="field span-2">
+              <span>Header UUID</span>
+              <div class="inline">
+                <input type="text" id="header-uuid" spellcheck="false" />
+                <button type="button" class="btn btn-small" id="gen-header-uuid">Generate</button>
+              </div>
+            </div>
+            <div class="field span-2">
+              <span>Version</span>
+              <div class="triple">
+                <input type="number" id="header-version-0" min="0" step="1" placeholder="major" />
+                <input type="number" id="header-version-1" min="0" step="1" placeholder="minor" />
+                <input type="number" id="header-version-2" min="0" step="1" placeholder="patch" />
+              </div>
+            </div>
+            <div class="field span-2">
+              <span>Minimum engine version</span>
+              <div class="triple">
+                <input type="number" id="header-engine-0" min="0" step="1" placeholder="1" />
+                <input type="number" id="header-engine-1" min="0" step="1" placeholder="21" />
+                <input type="number" id="header-engine-2" min="0" step="1" placeholder="100" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2><span class="step">2</span>Modules</h2>
+            <button type="button" class="btn btn-small" id="add-module">+ Add module</button>
+          </div>
+          <div id="modules" class="list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2><span class="step">3</span>Dependencies</h2>
+            <div class="button-group">
+              <button type="button" class="btn btn-small" id="add-dep-uuid">+ Pack dependency</button>
+              <button type="button" class="btn btn-small" id="add-dep-module">+ Script module</button>
+            </div>
+          </div>
+          <div id="dependencies" class="list"></div>
+          <p class="hint" id="deps-empty">No dependencies yet.</p>
+        </section>
+
+        <section class="card">
+          <h2><span class="step">4</span>Metadata &amp; Options</h2>
+          <div class="field-grid">
+            <label class="field span-2">
+              <span>Authors <em>(comma separated)</em></span>
+              <input type="text" id="meta-authors" placeholder="Nperma, Friend" />
+            </label>
+            <label class="field">
+              <span>License</span>
+              <input type="text" id="meta-license" placeholder="MIT" />
+            </label>
+            <label class="field">
+              <span>URL</span>
+              <input type="url" id="meta-url" placeholder="https://example.com" />
+            </label>
+            <label class="field">
+              <span>format_version</span>
+              <select id="format-version">
+                <option value="2">2 (recommended)</option>
+                <option value="1">1 (legacy)</option>
+              </select>
+            </label>
+            <label class="checkbox span-2">
+              <input type="checkbox" id="cap-script-eval" />
+              <span>Add capability <code>script_eval</code></span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="preview-card">
+        <div class="preview-head">
+          <h2>manifest.json</h2>
+          <div class="button-group">
+            <button type="button" class="btn btn-small" id="btn-copy">Copy</button>
+            <button type="button" class="btn btn-small" id="btn-download">Download</button>
+          </div>
+        </div>
+        <ul id="warnings" class="warnings" hidden></ul>
+        <pre id="preview" class="preview"></pre>
+        <p class="status" id="status" role="status"></p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

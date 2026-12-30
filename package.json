@@ -1,0 +1,13 @@
+{
+  "name": "manifest-generator",
+  "version": "1.0.0",
+  "description": "Offline manifest.json generator for Minecraft Bedrock add-ons",
+  "main": "generator.js",
+  "keywords": [
+    "minecraft",
+    "bedrock",
+    "manifest",
+    "generator",
+    "addon"
+  ]
+}
